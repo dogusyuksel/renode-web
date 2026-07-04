@@ -34,11 +34,6 @@ RUN pip install Pillow graphviz reportlab matplotlib pygments
 RUN pip install flask==3.1.2
 RUN pip install jsonify==0.5
 
-RUN wget https://developer.arm.com/-/media/Files/downloads/gnu/15.2.rel1/binrel/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz && \
-    tar -xf arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz && \
-    rm arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi.tar.xz
-ENV PATH="/arm-gnu-toolchain-15.2.rel1-x86_64-arm-none-eabi/bin:${PATH}"
-
 # Install Renode
 ARG RENODE_VERSION=1.16.0
 RUN wget https://github.com/renode/renode/releases/download/v${RENODE_VERSION}/renode_${RENODE_VERSION}_amd64.deb && \
