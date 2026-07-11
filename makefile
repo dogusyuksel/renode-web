@@ -1,19 +1,22 @@
+SHELL := /bin/bash
+
 .PHONY: setup-vcan run-in-docker run-in-wsl update-mcu-list
 
 setup-vcan:
-	@if ip link show dev vcan0 &> /dev/null; then \
-		echo "VCAN0 already configured"; \
+	@echo "Setting up vcan..."
+	@if ip link show dev can0 &> /dev/null; then \
+		echo "CAN0 already configured"; \
 	else \
-		sudo ip link add dev vcan0 type vcan && \
-		sudo ip link set up vcan0 && \
-		sudo ifconfig vcan0 up; \
+		sudo ip link add dev can0 type vcan && \
+		sudo ip link set up can0 && \
+		sudo ifconfig can0 up; \
 	fi
-	@if ip link show dev vcan1 &> /dev/null; then \
-		echo "VCAN1 already configured"; \
+	@if ip link show dev can1 &> /dev/null; then \
+		echo "CAN1 already configured"; \
 	else \
-		sudo ip link add dev vcan1 type vcan && \
-		sudo ip link set up vcan1 && \
-		sudo ifconfig vcan1 up; \
+		sudo ip link add dev can1 type vcan && \
+		sudo ip link set up can1 && \
+		sudo ifconfig can1 up; \
 	fi
 
 run-in-docker: setup-vcan

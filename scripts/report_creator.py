@@ -353,6 +353,20 @@ def build_pdf(connections_path, diagram_path, log_path, log_custom, code_path, o
         for aline in myfile:
             story.append(Paragraph(f"{aline}", styles["Normal"]))
 
+    story.append(PageBreak())
+    # 8. repl and resc insertion
+    story.append(Paragraph("Renode Scripts", styles["Heading2"]))
+    story.append(Paragraph("repl File", styles["Heading3"]))
+    with open(f"/workspace/uploads/example.repl", "r", encoding="utf-8") as myfile:
+        for aline in myfile:
+            story.append(Paragraph(f"{aline}", styles["Normal"]))
+    story.append(Paragraph("", styles["Normal"]))
+    story.append(Paragraph("resc File", styles["Heading3"]))
+    with open(f"/workspace/uploads/example.resc", "r", encoding="utf-8") as myfile:
+        for aline in myfile:
+            story.append(Paragraph(f"{aline}", styles["Normal"]))
+
+
     doc.build(story)
     print(f"PDF generated: {out_pdf}")
 

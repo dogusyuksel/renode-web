@@ -68,7 +68,7 @@ for item in data["connections"]:
                 )  # write at the beginning
                 it_has_can = True
         resc_string += f'emulation CreateCANHub "canHub{can_sensor_counter}" 1000000\n'
-        resc_string += f'machine CreateSocketCANBridge "socketcan" "vcan{can_sensor_counter}"\n'
+        resc_string += f'machine CreateSocketCANBridge "socketcan" "can{can_sensor_counter}"\n'
         resc_string += f'connector Connect socketcan canHub{can_sensor_counter}\n'
         resc_string += f'connector Connect can{can_sensor_counter + 1} canHub{can_sensor_counter}\n'
         resc_string += '\n'
