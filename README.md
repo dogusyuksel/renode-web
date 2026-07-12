@@ -40,7 +40,7 @@ If the MCU dropdown in the web UI looks out of date, run `make update-mcu-list` 
 
 ## Example Report
 
-[Open the PDF](./examples/stm32l451/report.pdf)
+[Open the PDF](./examples/stm32l451-canbus/report.pdf)
 
 ## How To Debug
 
